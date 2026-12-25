@@ -46,6 +46,7 @@ def get_session_id(request: Request, response: Response):
         response.set_cookie(
             "session_id", session_id,
             httponly=True, samesite="lax",
+            secure=True,
             max_age=3600 * 24 * 30
         )
     return session_id
